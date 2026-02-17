@@ -1,3 +1,6 @@
+import { store } from "@/store";
+import { Provider } from "react-redux";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -5,7 +8,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru">
-      <body>{children}</body>
+      <body>
+        <Provider store={store}>
+          {children}
+        </Provider>
+      </body>
     </html>
   );
 }

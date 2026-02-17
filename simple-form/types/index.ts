@@ -3,7 +3,7 @@
  */
 
 /** Интерфейс для сущности Аккаунта. */
-interface Account {
+export interface Account {
   /** Уникальный идентификатор аккаунта. */
   accountId: string;
   /** Метка в формате массива объектов `{text: элемент метки}` */
@@ -16,3 +16,8 @@ interface Account {
   password: string | null;
 }
 
+/** Типы акканутов. */
+export const AccountTypes = {
+  LOCAL: "local",
+  LDAP: "LDAP",
+} as const;

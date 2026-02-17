@@ -1,3 +1,9 @@
+/**
+ * Модуль экспортирует слайс для управления состоянием аккаунтов в Redux.
+ * Содержит действия для добавления, удаления и обновления аккаунтов.
+ */
+
+import { Account, AccountTypes } from "@/types";
 import { generateAccountId, parseLabelString } from "@/utils/utils";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
@@ -29,7 +35,13 @@ export const accountSlice = createSlice({
     },
     /** Удаление аккаунта. */
     deleteAccount: (state, action: PayloadAction<string>) => {
-      state.accounts.filter((acc) => acc.accountId !== action.payload);
+      state.accounts = state.accounts.filter(
+        (acc) => acc.accountId !== action.payload,
+      );
+    },
+    /** Восстановление аккаунтов из localStorage после гидрации (только на клиенте). */
+    rehydrateAccounts: (state, action: PayloadAction<Account[]>) => {
+      state.accounts = action.payload;
     },
     /** Обновление аккаунта. */
     updateAccount: (
@@ -51,12 +63,13 @@ export const accountSlice = createSlice({
         account.label = label;
       }
 
-      if (account.type === 'LDAP') {
+      if (account.type === AccountTypes.LDAP) {
         account.password = null;
       }
     },
   },
 });
 
-export const { addAccount, deleteAccount, updateAccount } = accountSlice.actions;
+export const { addAccount, deleteAccount, updateAccount, rehydrateAccounts } =
+  accountSlice.actions;
 export default accountSlice.reducer;

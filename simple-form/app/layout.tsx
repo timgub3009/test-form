@@ -1,4 +1,9 @@
+/**
+ * Модуль определяет общую ui-структуру приложения, оборачивая все страницы в провайдер стора.
+ */
+
 import { StoreProvider } from "@/components/StoreProvider";
+import "./globals.css";
 
 export default function RootLayout({
   children,

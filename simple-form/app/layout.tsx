@@ -1,5 +1,4 @@
-import { store } from "@/store";
-import { Provider } from "react-redux";
+import { StoreProvider } from "@/components/StoreProvider";
 
 export default function RootLayout({
   children,
@@ -8,10 +7,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru">
-      <body>
-        <Provider store={store}>
-          {children}
-        </Provider>
+      <body className="min-h-screen bg-slate-50 text-slate-800 antialiased">
+        <StoreProvider>{children}</StoreProvider>
       </body>
     </html>
   );
